@@ -1,0 +1,37 @@
+<div class="sidebar-logo">
+    <a href="{{ .Site.BaseURL }}">
+        <h1>.MJR</h1>
+        <p>PHOTOGRAPHY</p>
+    </a>
+</div>
+
+<nav class="sidebar-nav">
+    <ul>
+        <li><button id="close-sidebar-button" class="material-symbols-rounded" onclick="closeSideBar()">close</button>
+        </li>
+
+        {{ range .Site.Menus.main }}
+        <li class="{{ if .HasChildren }}has-children{{ end }}">
+            <a href="{{ .URL }}">{{ .Name }}</a>
+            {{ if .HasChildren }}
+            <span class="dropdown-icon">V</span> {{/* Or use an actual icon */}}
+            <ul>
+                {{ range .Children }}
+                <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                {{ end }}
+            </ul>
+            {{ end }}
+        </li>
+        {{ end }}
+    </ul>
+</nav>
+<div class="sidebar-footer">
+    <div class="social-icons">
+        <a href="#"><img src="/icons/facebook.svg" alt="Facebook"></a> {{/* Use actual icon paths */}}
+        <a href="#"><img src="/icons/twitter.svg" alt="Twitter"></a>
+        <a href="#"><img src="/icons/instagram.svg" alt="Instagram"></a>
+        <a href="#"><img src="/icons/email.svg" alt="Email"></a>
+    </div>
+    <p>Call us: +123 456 7890</p>
+    <p class="copyright">ALL RIGHTS RESERVED<br>COPYRIGHT ©2017<br>PHOTOGRAPHY WORDPRESS</p>
+</div>

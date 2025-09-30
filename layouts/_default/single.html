@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article>
+    <h1>{{ .Title }}</h1>
+    <time>{{ .Date.Format "January 2, 2006" }}</time>
+    
+    {{ .Content }}
+
+<!--     {{ range .Resources.ByType "image" }}
+    <img src="{{ .RelPermalink }}" alt="{{ .Name }}">
+    {{ end }} -->
+
+    <div class="gallery">
+      {{- range .Resources.ByType "image" }}
+        <a href="{{ .RelPermalink }}" class="gallery-item glightbox" data-gallery="my-gallery">
+          <img src="{{ .RelPermalink }}" alt="{{ .Name | plainify }}" class="img-fluid rounded mb-2" />
+        </a>
+      {{- end }}
+    </div>
+
+
+
+
+</article>
+{{ end }}
